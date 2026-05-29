@@ -1,0 +1,350 @@
+/* ========== 全局重置与背景 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    min-height: 100vh;
+    display: flex;
+    color: #333;
+}
+
+/* ========== 左侧导航栏 ========== */
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: white;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.05);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.sidebar-logo {
+    text-align: center;
+    padding: 0 20px 20px;
+    border-bottom: 1px solid #e3f2fd;
+    margin-bottom: 10px;
+}
+
+.sidebar-logo h2 {
+    color: #1565c0;
+    font-size: 1.4em;
+    margin-bottom: 5px;
+}
+
+.sidebar-logo p {
+    color: #64b5f6;
+    font-size: 0.8em;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 10px;
+}
+
+.sidebar-nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #555;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.sidebar-nav a:hover {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.sidebar-nav a.active {
+    background: #1565c0;
+    color: white;
+    box-shadow: 0 4px 10px rgba(21, 101, 192, 0.3);
+}
+
+.sidebar-nav .icon {
+    font-size: 1.2em;
+    width: 24px;
+    text-align: center;
+}
+
+/* ========== 主内容区域 ========== */
+.main-content {
+    margin-left: 240px;
+    flex: 1;
+    padding: 25px 30px;
+    min-height: 100vh;
+}
+
+/* 通用容器卡片 */
+.content-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* ========== 按钮样式 ========== */
+.btn {
+    display: inline-block;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    color: white;
+    background: #1565c0;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(21, 101, 192, 0.3);
+}
+
+.btn-primary { background: #1565c0; }
+.btn-success { background: #2e7d32; }
+.btn-warning { background: #ef6c00; }
+.btn-info { background: #0277bd; }
+.btn-danger { background: #c62828; }
+
+.btn-sm {
+    padding: 5px 14px;
+    font-size: 0.85em;
+}
+
+/* ========== 表格样式 ========== */
+.table-container {
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e3f2fd;
+}
+
+th {
+    background: #e3f2fd;
+    color: #0d47a1;
+    font-weight: 600;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+tr:hover {
+    background: #f5faff;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========== 会员等级标签 ========== */
+.level-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: white;
+}
+
+.level-normal { background: #78909c; }
+.level-silver { background: #546e7a; }
+.level-gold { background: #f9a825; }
+.level-diamond { background: linear-gradient(135deg, #6a1b9a, #4a148c); }
+
+.points {
+    font-weight: 700;
+    color: #1565c0;
+}
+
+/* ========== 表单样式 ========== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #1565c0;
+}
+
+/* ========== 统计卡片 ========== */
+.stats-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    flex: 1;
+    min-width: 160px;
+}
+
+.stats-number {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #1565c0;
+}
+
+.stats-label {
+    color: #888;
+    margin-top: 5px;
+}
+
+.stats-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+/* ========== 订单相关 ========== */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.product-card:hover {
+    border-color: #1565c0;
+    transform: translateY(-2px);
+}
+
+.product-card.selected {
+    border-color: #1565c0;
+    background: #e3f2fd;
+}
+
+/* ========== 返回链接 ========== */
+.back-link {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #1565c0;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+        min-width: 200px;
+    }
+    .main-content {
+        margin-left: 200px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+    }
+    .sidebar-logo { display: none; }
+    .sidebar-nav {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+    .sidebar-nav a {
+        padding: 8px 12px;
+        font-size: 0.8em;
+    }
+    .main-content {
+        margin-left: 0;
+        padding: 10px;
+    }
+}
+/* AI 相关补充 */
+.report-text {
+    background: #f8faff;
+    padding: 20px;
+    border-radius: 12px;
+    white-space: pre-line;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+.warning-row {
+    background: #fff3e0;
+}
+.warning-row td:first-child::before {
+    content: "⚠️ ";
+}
